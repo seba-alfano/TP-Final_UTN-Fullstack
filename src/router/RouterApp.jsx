@@ -1,5 +1,9 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom"
 import { Header } from "../components/Header"
+import { Home } from "../views/Home"
+import { AboutUs } from "../views/AboutUs"
+import { Contact } from "../views/Contact"
+import { Auth } from "../views/Auth"
 
 const RouterApp = () => {
     
@@ -7,10 +11,10 @@ const RouterApp = () => {
         <BrowserRouter>
             <Header />
             <Routes>
-                <Route path="/"/>
-                <Route path="/sobre-nosotros"/>
-                <Route path="contacto"/>
-                <Route path="/ingresa"/>
+                <Route path="/" element={ <Home/> }/>
+                <Route path="/sobre-nosotros" element={ <AboutUs/> }/>
+                <Route path="/contacto" element={ <Contact/> }/>
+                <Route path="/ingresa" element={ <Auth/> }/>
             </Routes>
         </BrowserRouter>
     </>
