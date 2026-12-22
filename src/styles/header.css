@@ -76,3 +76,58 @@
 .header .nav-links .btn-ingresar.active {
     background-color: #7c3aed;
 }
+
+/* Boton del menu hamburguesa */
+
+.header .menu.toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* Diseño responsive */
+
+@media (max-width: 768px) {
+
+    .header {
+        flex-wrap: wrap;
+        padding: 16px 5%;
+    }
+
+    .header .logo {
+        font-size: 24px;
+    }
+
+    .header .menu.toggle {
+        display: block;
+    }
+
+    .header .header-nav {
+        display: none;
+        width: 100%;
+    }
+
+    .header .header-nav.abierto {
+        display: block;
+    }
+
+    .header .nav-links {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        padding-top: 25px;
+        padding-bottom: 10px;
+    }
+
+    .header .nav-links a {
+        display: block;
+        text-align: center;
+    }
+
+    .header .nav-links .btn-ingresar {
+        padding: 12px;
+    }
+}

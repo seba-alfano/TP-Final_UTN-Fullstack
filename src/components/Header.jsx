@@ -1,7 +1,15 @@
+import { useState } from "react"
 import { Link, NavLink } from "react-router-dom"
 import "../styles/header.css"
 
 const Header = () => {
+
+    const [menuAbierto, setMenuAbierto] = useState(false)
+
+    const cerrarMenu = () => {
+        setMenuAbierto(false)
+    }
+
     return (
     <header className="header">
 
@@ -9,19 +17,31 @@ const Header = () => {
         En<span>Sintoía</span>
         </Link>
 
-        <nav className="header-nav">
+        <button
+        type="button"
+        className="menu-toggle"
+        onClick={() => setMenuAbierto(!menuAbierto)}
+        aria-label={menuAbierto ? "Cerrar menú" : "Abrir menú"}
+        aria-expanded={menuAbierto}
+        aria-controls="header-nav"
+        >
+            {menuAbierto ? "✕" : "☰"}
+        </button>
+
+        <nav id="header-nav" className={`header-nav ${menuAbierto ? "abierto" : ""}`}>
             <ul className="nav-links">
                 <li>
-                    <NavLink to="/" end>Inicio</NavLink>
+                    <NavLink to="/" end onClick={cerrarMenu}>Inicio</NavLink>
                 </li>
                 <li>
-                    <NavLink to="/sobre-nosotros">Sobre nosotros</NavLink>
+                    <NavLink to="/sobre-nosotros" onClick={cerrarMenu}>Sobre nosotros</NavLink>
                 </li>
                 <li>
-                    <NavLink to="/contacto">Contacto</NavLink>
+                    <NavLink to="/contacto" onClick={cerrarMenu}>Contacto</NavLink>
                 </li>
                 <li>
-                    <NavLink to="/ingresa" className="btn-ingresar">
+                    <NavLink to="/ingresa" className="btn-ingresar"
+                    onClick={cerrarMenu}>
                     Ingresar
                     </NavLink>
                 </li>
