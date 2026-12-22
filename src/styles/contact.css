@@ -40,3 +40,53 @@
     padding: 0 1.25rem 3rem;
     align-items: start;
 }
+
+/* Informacion de contacto */
+
+.contact-info {
+    padding: 1.5rem 0;
+}
+
+.contact-info h2 {
+    color: var(--text);
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+}
+
+/* Tarjeta de formulario */
+
+.contact-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+}
+
+.contact-card h2 {
+    color: var(--gold);
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Diseño responsive */
+
+@media (max-width: 768px) {
+
+    .contact-hero {
+        padding: 2rem 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .contact-info {
+        padding: 0;
+    }
+
+    .contact-card {
+        padding: 1.25rem;
+    }
+}
