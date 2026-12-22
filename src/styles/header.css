@@ -1,0 +1,151 @@
+/* Encabezado principal */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: #121218;
+    box-sizing: border-box;
+    width: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Logo */
+
+.header .logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.header .logo span {
+    color: #a78bfa;
+}
+
+/* Menu de navegacion */
+
+.header .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Enlaces */
+
+.header .nav-links a {
+    color: #d1d1db;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.3 ease;
+}
+
+.header .nav-links a:hover {
+    color: #a78bfa;
+}
+
+/* Boton de ingreso */
+
+.header .nav-links .btn-ingresar {
+    background-color: #8b5cf6;
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: background-color 0.3 ease;
+}
+
+.header .nav-links .btn-ingresar:hover {
+    background-color: #7c3aed;
+    color: #ffffff;
+}
+
+/* Enlaces de navegacion activos */
+
+.header .nav-links a.active:not(.btn-ingresar) {
+    color: #a78bfa;
+    border-bottom: 2px solid #a78bfa;
+    padding-bottom: 5px;
+}
+
+/* Boton de ingreso activo */
+
+.header .nav-links .btn-ingresar.active {
+    background-color: #7c3aed;
+}
+
+/* Boton del menu hamburguesa */
+
+.header .menu.toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* Icono del logo */
+
+.header .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header .logo-icon {
+    font-size: 32px;
+    color: #a78bfa;
+    flex-shrink: 0;
+}
+
+/* Diseño responsive */
+
+@media (max-width: 768px) {
+
+    .header {
+        flex-wrap: wrap;
+        padding: 16px 5%;
+    }
+
+    .header .logo {
+        font-size: 24px;
+    }
+
+    .header .menu.toggle {
+        display: block;
+    }
+
+    .header .header-nav {
+        display: none;
+        width: 100%;
+    }
+
+    .header .header-nav.abierto {
+        display: block;
+    }
+
+    .header .nav-links {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        padding-top: 25px;
+        padding-bottom: 10px;
+    }
+
+    .header .nav-links a {
+        display: block;
+        text-align: center;
+    }
+
+    .header .nav-links .btn-ingresar {
+        padding: 12px;
+    }
+
+    .header .logo-icon {
+        font-size: 26px;
+    }
+}
