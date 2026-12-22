@@ -62,3 +62,17 @@
     background-color: #7c3aed;
     color: #ffffff;
 }
+
+/* Enlaces de navegacion activos */
+
+.header .nav-links a.active:not(.btn-ingresar) {
+    color: #a78bfa;
+    border-bottom: 2px solid #a78bfa;
+    padding-bottom: 5px;
+}
+
+/* Boton de ingreso activo */
+
+.header .nav-links .btn-ingresar.active {
+    background-color: #7c3aed;
+}
