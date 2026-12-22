@@ -9,7 +9,7 @@ const RouterApp = () => {
             <Routes>
                 <Route path="/"/>
                 <Route path="/sobre-nosotros"/>
-                <Route path="contacto"/>
+                <Route path="/contacto"/>
                 <Route path="/ingresa"/>
             </Routes>
         </BrowserRouter>
