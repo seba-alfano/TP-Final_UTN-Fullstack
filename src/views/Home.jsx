@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
+import { BandCard } from '../components/BandCard'
+import { BandModal } from '../components/BandModal'
 
 const API_URL = 'https://www.theaudiodb.com/api/v1/json/123/search.php?s='
 const INITIAL_BANDS = [
   'Queen', 'Pink Floyd', 'Nirvana', 'Radiohead',
-  'Soda Stereo', 'Coldplay', 'Arctic Monkeys', 'Daft Punk'
+  'Soda Stereo', 'Coldplay', 'Arctic Monkeys', 'Daft Punk', 'Paramore'
 ]
 
 const fetchBand = async (nombre) => {
@@ -14,6 +16,7 @@ const fetchBand = async (nombre) => {
 
 const Home = () => {
   const [bands, setBands] = useState(() => JSON.parse(localStorage.getItem('bands')) || [])
+  const [selectedBand, setSelectedBand] = useState(null)
 
   const traerBandasIniciales = async () => {
     const resultados = await Promise.all(INITIAL_BANDS.map(fetchBand))
@@ -40,14 +43,22 @@ const Home = () => {
 
       <section className="band-grid">
         {bands.map((band) => (
-          <article className="band-card" key={band.idArtist}>
-            <img src={band.strArtistThumb} alt={band.strArtist} />
-            <h2>{band.strArtist}</h2>
-            <p>{band.intFormedYear}</p>
-            <p>{band.strBiographyES || band.strBiographyEN}</p>
-          </article>
+        <BandCard
+          key={band.idArtist}
+          band={band}
+          onReadMore={setSelectedBand}
+          // canEdit={Boolean(user)}
+          // onEdit={setEditingBand}
+          // onDelete={deleteBand}
+        />
         ))}
       </section>
+      {selectedBand && (
+      <BandModal
+        band={selectedBand}
+        onClose={() => setSelectedBand(null)}
+      />
+)}
     </main>
   </>
 }
