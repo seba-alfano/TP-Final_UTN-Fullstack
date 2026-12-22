@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { Link, NavLink } from "react-router-dom"
+import { LuAudioLines } from "react-icons/lu"
 import "../styles/header.css"
 
 const Header = () => {
@@ -13,8 +14,12 @@ const Header = () => {
     return (
     <header className="header">
 
-        <Link to="/" className="logo">
-        En<span>Sintoía</span>
+        <Link to="/" className="logo" onClick={cerrarMenu}>
+        <LuAudioLines className="logo-icon" aria-hidden="true"/>
+
+        <div>
+            En<span>Sintoía</span>
+        </div>
         </Link>
 
         <button

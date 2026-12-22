@@ -88,6 +88,20 @@
     cursor: pointer;
 }
 
+/* Icono del logo */
+
+.header .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header .logo-icon {
+    font-size: 32px;
+    color: #a78bfa;
+    flex-shrink: 0;
+}
+
 /* Diseño responsive */
 
 @media (max-width: 768px) {
@@ -129,5 +143,9 @@
 
     .header .nav-links .btn-ingresar {
         padding: 12px;
+    }
+
+    .header .logo-icon {
+        font-size: 26px;
     }
 }
