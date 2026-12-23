@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { BandCard } from '../components/BandCard'
 import { BandModal } from '../components/BandModal'
 
@@ -17,6 +18,14 @@ const fetchBand = async (nombre) => {
 const Home = () => {
   const [bands, setBands] = useState(() => JSON.parse(localStorage.getItem('bands')) || [])
   const [selectedBand, setSelectedBand] = useState(null)
+  const [search, setSearch] = useState('')
+
+  const term = search.trim().toLowerCase()
+  const filteredBands = bands.filter((band) =>
+    `${band.strArtist} ${band.strGenre} ${band.intFormedYear} ${band.strCountry} ${band.strLocation}`
+      .toLowerCase()
+      .includes(term)
+  )
 
   const traerBandasIniciales = async () => {
     const resultados = await Promise.all(INITIAL_BANDS.map(fetchBand))
@@ -33,16 +42,36 @@ const Home = () => {
   }, [])
 
   return <>
-    <main className="container">
+    <main>
       <section className="hero">
         <div className="hero-text">
           <h1>Explorá las bandas que desees</h1>
           <p> Descubrí artistas, conocé su historia, año de formación y armá tu propia colección. </p>
         </div>
       </section>
+      
+      <p className="login-hint">
+        <Link to="/ingresa">Ingresá</Link> para crear, editar y borrar bandas.
+      </p>
+
+      <section className="filter-bar">
+        <div className="filter-input-wrapper">
+          <input
+            type="text"
+            className="filter-input"
+            placeholder="Filtrar por nombre, género, fecha, país o ciudad..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+          {search && (
+            <button type="button" className="filter-clear" onClick={() => setSearch('')} aria-label="Limpiar filtro">✕</button>
+          )}
+        </div>
+        <span className="filter-count">{filteredBands.length} banda(s)</span>
+      </section>
 
       <section className="band-grid">
-        {bands.map((band) => (
+        {filteredBands.map((band) => (
         <BandCard
           key={band.idArtist}
           band={band}
@@ -58,7 +87,7 @@ const Home = () => {
         band={selectedBand}
         onClose={() => setSelectedBand(null)}
       />
-)}
+      )}  
     </main>
   </>
 }
