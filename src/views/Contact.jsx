@@ -1,7 +1,9 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import "../styles/contact.css"
 
 const Contact = () => {
+
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY
 
     const [formData, setFormData] = useState({
         name: "",
@@ -11,7 +13,18 @@ const Contact = () => {
     })
 
     const [error, setError] = useState("")
-    
+    const [success, setSuccess] = useState("")
+    const [loading, setLoading] = useState(false)
+
+    useEffect(() => {
+        if (!success) return
+
+        const timer = setTimeout(() => {
+            setSuccess("")
+        }, 5000)
+
+        return () => clearTimeout(timer)
+    }, [success])
 
     const handleChange = (e) => {
         const {name, value} = e.target
@@ -22,9 +35,12 @@ const Contact = () => {
         }))
     }
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault()
+        if (loading) return
+
         setError("")
+        setSuccess("")
 
         if (
             !formData.name.trim() ||
@@ -34,6 +50,47 @@ const Contact = () => {
         ) {
             setError("Por favor, completá todos los campos.")
             return
+        }
+        
+        if(!accessKey) {
+            setError("El servicio de contacto no está configurado.")
+            return
+        }
+
+        setLoading(true)
+
+        try {
+            const response = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify({
+                    access_key: accessKey,
+                    ...formData
+                })
+            })
+
+            const result = await response.json()
+
+            if (!response.ok || !result.success) {
+                setError("No pudimos enviar el mensaje. Intentá nuevamente.")
+                return
+            }
+
+            setSuccess("¡Tu mensaje fue enviado correctamente!")
+
+            setFormData({
+                name:"",
+                email:"",
+                subject:"",
+                message:""
+            })
+        } catch {
+            setError("Ocurrió un error de conexión. Intentá nuevamente.")
+        } finally {
+            setLoading(false)
         }
     }
 
@@ -71,6 +128,7 @@ const Contact = () => {
                             placeholder="Tu nombre"
                             value={formData.name}
                             onChange={handleChange}
+                            disabled={loading}
                             required />
                         </div>
 
@@ -82,6 +140,7 @@ const Contact = () => {
                             placeholder="Tu correo electrónico"
                             value={formData.email}
                             onChange={handleChange}
+                            disabled={loading}
                             required />
                         </div>
 
@@ -93,6 +152,7 @@ const Contact = () => {
                             placeholder="Motivo de tu consulta"
                             value={formData.subject}
                             onChange={handleChange}
+                            disabled={loading}
                             required />
                         </div>
 
@@ -103,6 +163,7 @@ const Contact = () => {
                             rows={5}
                             value={formData.message}
                             onChange={handleChange}
+                            disabled={loading}
                             required/>
                         </div>
 
@@ -112,8 +173,15 @@ const Contact = () => {
                             </p>
                         )}
 
-                        <button type="submit" className="contact-submit">
-                            Enviar mensaje
+                        {success && (
+                            <p className="contact-success" role="status">
+                                {success}
+                            </p>
+                        )}
+
+                        <button type="submit" className="contact-submit"
+                        disabled={loading}>
+                            {loading ? "Enviando mensaje..." : "Enviar mensaje"}
                         </button>
                     </form>
                 </div>
