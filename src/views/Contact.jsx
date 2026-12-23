@@ -10,6 +10,9 @@ const Contact = () => {
         message: ""
     })
 
+    const [error, setError] = useState("")
+    
+
     const handleChange = (e) => {
         const {name, value} = e.target
 
@@ -17,6 +20,21 @@ const Contact = () => {
             ...prev,
             [name]:value
         }))
+    }
+
+    const handleSubmit = (e) => {
+        e.preventDefault()
+        setError("")
+
+        if (
+            !formData.name.trim() ||
+            !formData.email.trim() ||
+            !formData.subject.trim() ||
+            !formData.message.trim()
+        ) {
+            setError("Por favor, completá todos los campos.")
+            return
+        }
     }
 
     return (
@@ -42,7 +60,7 @@ const Contact = () => {
                 <div className="contact-card">
                     <h2>Envianos un mensaje</h2>
 
-                    <form className="contact-form">
+                    <form className="contact-form" onSubmit={handleSubmit}>
 
                         <div className="contact-field">
                             <label htmlFor="name">Nombre:</label>
@@ -87,6 +105,12 @@ const Contact = () => {
                             onChange={handleChange}
                             required/>
                         </div>
+
+                        {error && (
+                            <p className="contact-error" role="alert">
+                                {error}
+                            </p>
+                        )}
 
                         <button type="submit" className="contact-submit">
                             Enviar mensaje

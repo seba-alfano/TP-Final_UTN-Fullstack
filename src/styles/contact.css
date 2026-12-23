@@ -141,6 +141,18 @@
     outline-offset: 3px;
 }
 
+/* Mensaje de error del formulario */
+
+.contact-error {
+    background: rgba(239, 68, 68, 0.1);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
 /* Diseño responsive */
 
 @media (max-width: 768px) {
