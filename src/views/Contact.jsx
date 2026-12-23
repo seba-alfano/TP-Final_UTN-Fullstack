@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react"
+import { LuMessageCircle, LuMusic, LuLightbulb } from "react-icons/lu"
 import "../styles/contact.css"
 
 const Contact = () => {
@@ -112,6 +113,51 @@ const Contact = () => {
                     <p>
                         La música nos conecta. Tu opinión nos ayuda a seguir mejorando esta comunidad.
                     </p>
+                
+
+                    <div className="contact-reasons">
+
+                        
+                        <div className="contact-reason">
+                            <div className="contact-icon">
+                                <LuMessageCircle aria-hidden="true" />
+                            </div>
+                            <div>
+                                <h3>Consultas</h3>
+                                <p>
+                                    ¿Tenés dudas sobre nuestra plataforma?
+                                    Estamos para ayudarte.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="contact-reason">
+                            <div className="contact-icon">
+                                <LuMusic aria-hidden="true" />
+                            </div>
+                            <div>
+                                <h3>Recomendaciones</h3>
+                                <p>
+                                    Compartinos esos artistas y bandas
+                                    que merecen ser descubiertos.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="contact-reason">
+                            <div className="contact-icon">
+                                <LuLightbulb aria-hidden="true" />
+                            </div>
+                            <div>
+                                <h3>Sugerencias</h3>
+                                <p>
+                                    Contanos cómo podemos mejorar
+                                    tu experiencia musical.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
                 </div>
 
                 <div className="contact-card">

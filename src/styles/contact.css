@@ -53,6 +53,53 @@
     margin-bottom: 1rem;
 }
 
+/* Distribucion de los motivos de contacto */
+
+.contact-reasons {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.contact-reason {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+/* Estilos de los iconos de contacto */
+
+.contact-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--accent-light);
+    font-size: 1.5rem;
+}
+
+/* Titulos y descripciones de los motivos */
+
+.contact-reason h3 {
+    color: var(--text);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.contact-reason p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
 /* Tarjeta de formulario */
 
 .contact-card {
