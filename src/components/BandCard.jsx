@@ -20,7 +20,7 @@ const BandCard = ({ band, canEdit, onEdit, onDelete, onReadMore }) => {
             <button type="button" className="btn btn-danger btn-sm" onClick={() => onDelete(band)}>Borrar</button>
           </div>
         )}
-        <button className="btn" onClick={() => onReadMore(band)}>Leer más</button>
+        <button type="button" className="btn" onClick={() => onReadMore(band)}>Leer más</button>
       </div>
     </article>
   </>

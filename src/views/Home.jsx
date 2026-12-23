@@ -33,7 +33,7 @@ const Home = () => {
   }, [])
 
   return <>
-    <main className="container">
+    <main>
       <section className="hero">
         <div className="hero-text">
           <h1>Explorá las bandas que desees</h1>

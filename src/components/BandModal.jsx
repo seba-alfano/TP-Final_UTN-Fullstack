@@ -16,7 +16,7 @@ const BandModal = ({ band, onClose }) => {
     }
   }, [])
 
-  return (
+  return <>
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-container" onClick={(e) => e.stopPropagation()}>
         <button type="button" className="modal-close" onClick={onClose} aria-label="Cerrar">✕</button>
@@ -76,7 +76,7 @@ const BandModal = ({ band, onClose }) => {
         </article>
       </div>
     </div>
-  )
+  </>
 }
 
 export { BandModal }
