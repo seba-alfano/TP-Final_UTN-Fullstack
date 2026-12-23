@@ -1,6 +1,24 @@
+import { useState } from "react"
 import "../styles/contact.css"
 
 const Contact = () => {
+
+    const [formData, setFormData] = useState({
+        name: "",
+        email: "",
+        subject: "",
+        message: ""
+    })
+
+    const handleChange = (e) => {
+        const {name, value} = e.target
+
+        setFormData((prev) => ({
+            ...prev,
+            [name]:value
+        }))
+    }
+
     return (
         <main className="contact-page">
 
@@ -33,6 +51,8 @@ const Contact = () => {
                             id="name"
                             name="name"
                             placeholder="Tu nombre"
+                            value={formData.name}
+                            onChange={handleChange}
                             required />
                         </div>
 
@@ -42,6 +62,8 @@ const Contact = () => {
                             id="email"
                             name="email"
                             placeholder="Tu correo electrónico"
+                            value={formData.email}
+                            onChange={handleChange}
                             required />
                         </div>
 
@@ -51,6 +73,8 @@ const Contact = () => {
                             id="subject"
                             name="subject"
                             placeholder="Motivo de tu consulta"
+                            value={formData.subject}
+                            onChange={handleChange}
                             required />
                         </div>
 
@@ -59,6 +83,8 @@ const Contact = () => {
                             <textarea name="message" id="message"
                             placeholder="Escribí tu mensaje"
                             rows={5}
+                            value={formData.message}
+                            onChange={handleChange}
                             required/>
                         </div>
 
