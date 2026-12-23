@@ -272,3 +272,54 @@
   border: 1px solid var(--border);
   color: var(--text);
 }
+
+/* En celular el modal se convierte en una vista a pantalla completa */
+@media (max-width: 600px) {
+  .modal-overlay {
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .modal-container {
+    max-width: none;
+    max-height: none;
+    height: 100%;
+  }
+
+  .modal-card {
+    height: 100%;
+    max-height: none;
+    border: none;
+    border-radius: 0;
+  }
+
+  .modal-close {
+    top: 0.75rem;
+    right: 0.75rem;
+    background: rgba(18, 14, 20, 0.9);
+  }
+
+  .modal-image {
+    height: 200px;
+  }
+
+  .modal-body {
+    padding: 1.25rem 1.25rem 2rem;
+  }
+
+  .modal-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .modal-section {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+  }
+}
+
+/* Pantallas bajas (celulares en horizontal o modelos chicos) */
+@media (max-width: 600px) and (max-height: 650px) {
+  .modal-image {
+    height: 140px;
+  }
+}
