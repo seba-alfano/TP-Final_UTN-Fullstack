@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { BandCard } from '../components/BandCard'
 import { BandModal } from '../components/BandModal'
 
@@ -48,6 +49,10 @@ const Home = () => {
           <p> Descubrí artistas, conocé su historia, año de formación y armá tu propia colección. </p>
         </div>
       </section>
+      
+      <p className="login-hint">
+        <Link to="/ingresa">Ingresá</Link> para crear, editar y borrar bandas.
+      </p>
 
       <section className="filter-bar">
         <div className="filter-input-wrapper">
@@ -82,7 +87,7 @@ const Home = () => {
         band={selectedBand}
         onClose={() => setSelectedBand(null)}
       />
-)}
+      )}  
     </main>
   </>
 }

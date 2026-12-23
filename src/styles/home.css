@@ -1,7 +1,7 @@
 .hero {
   background: var(--card);
-  padding: 3rem 2rem;
-  margin-bottom: 3rem;
+  padding: 2rem 2rem;
+  margin-bottom: 1.5rem;
 }
 
 .hero-text{
@@ -17,6 +17,17 @@
 
 .hero p {
   font-size: 1.1rem;
+}
+
+.login-hint {
+  margin: 0 1rem 1.5rem 1rem;
+  text-align: center;
+}
+
+.login-hint a {
+  color: var(--accent-light);
+  font-weight: 700;
+  text-decoration: underline;
 }
 
 .filter-bar {
