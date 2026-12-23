@@ -1,16 +1,29 @@
-# React + Vite
+# En Sintonía
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Plataforma web musical orientada al descubrimiento de artistas
+y bandas, desarrollada como trabajo práctico final de la
+Diplomatura en Fullstack de la UTN.
 
-Currently, two official plugins are available:
+## Configuración del formulario de contacto
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+El formulario utiliza Web3Forms para enviar mensajes por
+correo electrónico sin necesidad de un backend propio.
 
-## React Compiler
+### Pasos de configuración
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Obtener una clave de acceso en https://web3forms.com/
+2. Crear un archivo `.env.local` en la raíz del proyecto,
+   utilizando `.env.example` como referencia.
+3. Configurar la siguiente variable de entorno:
 
-## Expanding the ESLint configuration
+   ```env
+   VITE_WEB3FORMS_ACCESS_KEY=tu_clave_de_acceso
+   ```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+4. Iniciar o reiniciar el servidor de desarrollo:
+
+   ```bash
+   npm run dev
+   ```
+
+El archivo `.env.local` no se incluye en el repositorio.
