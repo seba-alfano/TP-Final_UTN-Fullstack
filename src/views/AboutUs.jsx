@@ -1,4 +1,5 @@
-import { LuHeadphones, LuSearch, LuMusic, LuLibrary, LuGithub } from "react-icons/lu"
+import { Link } from "react-router-dom"
+import { LuHeadphones, LuSearch, LuMusic, LuLibrary, LuGithub, LuArrowRight } from "react-icons/lu"
 import "../styles/about.css"
 
 const features = [
@@ -120,6 +121,22 @@ const AboutUs = () => {
                 <p className="about-team-caption">
                     Diplomatura en Fullstack · UTN
                 </p>
+            </section>
+
+            <section className="about-cta">
+                <LuHeadphones className="about-cta-icon" aria-hidden="true"/>
+
+                <h2>¿Listo para descubrir nueva música?</h2>
+
+                <p>
+                    Encontrá nuevos artistas, explorá diferentes géneros
+                    y ampliá tu universo musical.
+                </p>
+
+                <Link to="/" className="about-cta-link">
+                    Explorar artistas
+                    <LuArrowRight aria-hidden="true"/>
+                </Link>
             </section>
         </main>
     )

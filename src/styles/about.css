@@ -243,6 +243,71 @@
     margin: 1.5rem 0 0;
 }
 
+/* Seccion de llamada a la accion */
+
+.about-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-top: 4rem;
+    padding: 3rem 2rem;
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    gap: 1rem;
+}
+
+/* Icono de llamada a la accion */
+
+.about-cta-icon {
+    font-size: 3rem;
+    color: var(--accent);
+}
+
+/* Titulo de llamada a la accion */
+
+.about-cta h2 {
+    color: var(--text);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin: 0;
+}
+
+/* Descripcion de llamada a la accion */
+
+.about-cta p {
+    color: var(--muted);
+    max-width: 550px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Enlace para explorar artistas */
+
+.about-cta-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    background-color: var(--accent);
+    color: var(--bg);
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    padding: 0.85rem 1.5rem;
+    margin-top: 0.5rem;
+    transition: background-color 0.3s ease;
+}
+
+.about-cta-link:hover {
+    background-color: var(--accent-light);
+}
+
+.about-cta-link:focus-visible {
+    outline: 2px solid var(--accent-light);
+    outline-offset: 3px;
+}
+
 /* Adaptacion a dispositivos moviles */
 
 @media (max-width: 768px) {
@@ -275,7 +340,7 @@
     }
 
     .about-team {
-    margin-top: 3rem;
+        margin-top: 3rem;
     }
 
     .about-team-grid {
@@ -285,5 +350,14 @@
 
     .about-developer-card {
         padding: 1.5rem;
+    }
+
+    .about-cta {
+        margin-top: 3rem;
+        padding: 2rem 1rem;
+    }
+
+    .about-cta-icon {
+        font-size: 2.5rem;
     }
 }
