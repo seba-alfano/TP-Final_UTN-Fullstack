@@ -18,7 +18,7 @@ const Header = () => {
         <LuAudioLines className="logo-icon" aria-hidden="true"/>
 
         <div>
-            En<span>Sintoía</span>
+            En<span>Sintonía</span>
         </div>
         </Link>
 
