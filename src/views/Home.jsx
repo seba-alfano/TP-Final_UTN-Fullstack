@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { BandCard } from '../components/BandCard'
 import { BandModal } from '../components/BandModal'
+import { AuthContext } from '../context/AuthContext'
+import "../styles/home.css"
 
 const API_URL = 'https://www.theaudiodb.com/api/v1/json/123/search.php?s='
 const INITIAL_BANDS = [
@@ -16,6 +18,7 @@ const fetchBand = async (nombre) => {
 }
 
 const Home = () => {
+  const { user } = useContext(AuthContext)
   const [bands, setBands] = useState(() => JSON.parse(localStorage.getItem('bands')) || [])
   const [selectedBand, setSelectedBand] = useState(null)
   const [search, setSearch] = useState('')
@@ -50,9 +53,11 @@ const Home = () => {
         </div>
       </section>
       
-      <p className="login-hint">
-        <Link to="/ingresa">Ingresá</Link> para crear, editar y borrar bandas.
-      </p>
+      {!user && (
+        <p className="login-hint">
+          <Link to="/ingresa">Ingresá</Link> para crear, editar y borrar bandas.
+        </p>
+      )}
 
       <section className="filter-bar">
         <div className="filter-input-wrapper">

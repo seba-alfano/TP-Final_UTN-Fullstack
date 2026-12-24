@@ -1,14 +1,21 @@
-import { useState } from "react"
+import { useContext, useState } from "react"
 import { Link, NavLink } from "react-router-dom"
 import { LuAudioLines } from "react-icons/lu"
+import { AuthContext } from "../context/AuthContext"
 import "../styles/header.css"
 
 const Header = () => {
 
     const [menuAbierto, setMenuAbierto] = useState(false)
+    const { user, logout } = useContext(AuthContext)
 
     const cerrarMenu = () => {
         setMenuAbierto(false)
+    }
+
+    const cerrarSesion = () => {
+        logout()
+        cerrarMenu()
     }
 
     return (
@@ -44,12 +51,22 @@ const Header = () => {
                 <li>
                     <NavLink to="/contacto" onClick={cerrarMenu}>Contacto</NavLink>
                 </li>
-                <li>
-                    <NavLink to="/ingresa" className="btn-ingresar"
-                    onClick={cerrarMenu}>
-                    Ingresar
-                    </NavLink>
-                </li>
+                {!user ? (
+                    <li>
+                        <NavLink to="/ingresa" className="btn-ingresar"
+                        onClick={cerrarMenu}>
+                        Ingresar
+                        </NavLink>
+                    </li>
+                ) : (
+                    <li className="user-menu">
+                        <span className="user-email">{user}</span>
+                        <button type="button" className="btn-ingresar"
+                        onClick={cerrarSesion}>
+                        Cerrar sesión
+                        </button>
+                    </li>
+                )}
             </ul>
         </nav>
     </header>
