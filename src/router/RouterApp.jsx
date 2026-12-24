@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom"
 import { Header } from "../components/Header"
+import { ScrollToTop } from "../components/ScrollToTop"
 import { Home } from "../views/Home"
 import { AboutUs } from "../views/AboutUs"
 import { Contact } from "../views/Contact"
@@ -9,6 +10,7 @@ const RouterApp = () => {
     
     return <>
         <BrowserRouter>
+            <ScrollToTop />
             <Header />
             <Routes>
                 <Route path="/" element={ <Home/> }/>
