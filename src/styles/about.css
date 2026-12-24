@@ -81,6 +81,64 @@
     margin: 0;
 }
 
+/* Seccion de funcionalidad */
+
+.about-features {
+    margin-top: 4rem;
+}
+
+.about-features h2 {
+    text-align: center;
+    color: var(--text);
+    font-size: 1.8rem;
+    margin: 0 0 2rem;
+}
+
+/* Distribucion de las funcionalidades */
+
+.about-features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+/* Tarjetas de funcionalidades */
+
+.about-feature-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    gap: 1rem;
+}
+
+/* Iconos de funcionalidades */
+
+.about-feature-card svg {
+    font-size: 2.5rem;
+    color: var(--accent);
+}
+
+/* Titulos de funcionalidades */
+
+.about-feature-card h3 {
+    font-size: 1.25rem;
+    color: var(--text);
+    margin: 0;
+}
+
+/* Descripciones de funcionalidades */
+
+.about-feature-card p {
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 0;
+}
+
 /* Adaptacion a dispositivos moviles */
 
 @media (max-width: 768px) {
@@ -97,6 +155,18 @@
         flex-direction: column;
         text-align: center;
         gap: 1.5rem;
+        padding: 1.5rem;
+    }
+
+    .about-features {
+        margin-top: 3rem;
+    }
+
+    .about-features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-feature-card {
         padding: 1.5rem;
     }
 }
