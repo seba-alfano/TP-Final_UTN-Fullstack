@@ -51,9 +51,13 @@
 /* Boton de ingreso */
 
 .header .nav-links .btn-ingresar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background-color: #8b5cf6;
     color: #ffffff;
     padding: 10px 20px;
+    border: none;
     border-radius: 8px;
     transition: background-color 0.3s ease;
 }
@@ -61,6 +65,33 @@
 .header .nav-links .btn-ingresar:hover {
     background-color: #7c3aed;
     color: #ffffff;
+}
+
+/* Sesion iniciada */
+
+.header .nav-links .user-menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header .nav-links .user-email {
+    color: #d1d1db;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.header .nav-links button.btn-ingresar {
+    font-family: inherit;
+    font-size: 15px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+    .header .nav-links .user-email {
+        display: none;
+    }
 }
 
 /* Enlaces de navegacion activos */
@@ -136,13 +167,19 @@
         padding-bottom: 10px;
     }
 
-    .header .nav-links a {
+    .header .nav-links a,
+    .header .nav-links .btn-ingresar {
         display: block;
         text-align: center;
     }
 
     .header .nav-links .btn-ingresar {
         padding: 12px;
+    }
+
+    .header .nav-links .user-menu {
+        flex-direction: column;
+        gap: 12px;
     }
 
     .header .logo-icon {
