@@ -139,6 +139,110 @@
     margin: 0;
 }
 
+/* Seccion de desarrolladores */
+
+.about-team {
+    margin-top: 4rem;
+    text-align: center;
+}
+
+.about-team h2 {
+    color: var(--text);
+    font-size: 1.8rem;
+    margin: 0 0 1rem;
+}
+
+/* Descripcion del equipo */
+
+.about-team-description {
+    color: var(--muted);
+    line-height: 1.7;
+    margin: 0 0 2rem;
+}
+
+/* Distribucion de los desarrolladores */
+
+.about-team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Tarjetas de desarrolladores */
+
+.about-developer-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    gap: 0.75rem;
+}
+
+/* Fotografias de los desarrolladores */
+
+.about-developer-avatar {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+    margin-bottom: 0.5rem;
+}
+
+/* Nombres de los desarrolladores */
+
+.about-developer-card h3 {
+    color: var(--text);
+    font-size: 1.25rem;
+    margin: 0;
+}
+
+/* Roles de los desarrolladores */
+
+.about-developer-card p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+/* Enlaces a perfiles de GitHub */
+
+.about-github-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--accent-light);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    margin-top: 0.5rem;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.about-github-link:hover {
+    background-color: var(--bg);
+    border-color: var(--accent);
+}
+
+.about-github-link:focus-visible {
+    outline: 2px solid var(--accent-light);
+    outline-offset: 3px;
+}
+
+/* Referencia academica */
+
+.about-team-caption {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 1.5rem 0 0;
+}
+
 /* Adaptacion a dispositivos moviles */
 
 @media (max-width: 768px) {
@@ -167,6 +271,19 @@
     }
 
     .about-feature-card {
+        padding: 1.5rem;
+    }
+
+    .about-team {
+    margin-top: 3rem;
+    }
+
+    .about-team-grid {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+    }
+
+    .about-developer-card {
         padding: 1.5rem;
     }
 }

@@ -1,4 +1,4 @@
-import { LuHeadphones, LuSearch, LuMusic, LuLibrary } from "react-icons/lu"
+import { LuHeadphones, LuSearch, LuMusic, LuLibrary, LuGithub } from "react-icons/lu"
 import "../styles/about.css"
 
 const features = [
@@ -19,6 +19,23 @@ const features = [
         icon: LuLibrary,
         title: "Gestionar",
         description: "Creá, editá y eliminá artistas de tu catálogo al iniciar sesión."
+    }
+]
+
+const developers = [
+    {
+        id: 1,
+        name: "Diego Balbuena",
+        role: "Desarrollador Fullstack",
+        github: "https://github.com/Diego-Balbuena",
+        avatar: "https://github.com/Diego-Balbuena.png"
+    },
+    {
+        id: 2,
+        name: "Sebastián Alfano",
+        role: "Desarrollador Fullstack",
+        github: "https://github.com/seba-alfano",
+        avatar: "https://github.com/seba-alfano.png"
     }
 ]
 
@@ -66,6 +83,43 @@ const AboutUs = () => {
                         </article>
                     ))}
                 </div>
+            </section>
+
+            <section className="about-team">
+                <h2>Detrás del proyecto</h2>
+                <p className="about-team-description">
+                    Dos desarrolladores, una misma pasión por la música y la tecnología.
+                </p>
+
+                <div className="about-team-grid">
+                    {developers.map((developer) => (
+                        <article className="about-developer-card" key={developer.id}>
+
+                            <img 
+                            src={developer.avatar}
+                            alt={`Foto de ${developer.name}`}
+                            className="about-developer-avatar" />
+
+                            <h3>{developer.name}</h3>
+
+                            <p>{developer.role}</p>
+
+                            <a 
+                            href={developer.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="about-github-link">
+                                <LuGithub aria-hidden="true"/>
+                                GitHub
+                            </a>
+
+                        </article>
+                    ))}
+
+                </div>
+                <p className="about-team-caption">
+                    Diplomatura en Fullstack · UTN
+                </p>
             </section>
         </main>
     )
