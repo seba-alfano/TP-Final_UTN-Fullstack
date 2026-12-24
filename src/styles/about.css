@@ -1,0 +1,41 @@
+/* Contenedor principal */
+
+.about-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+}
+
+/* Seccion de presentacion */
+
+.about-hero {
+    text-align: center;
+    padding: 2rem 0 3rem;
+}
+
+/* Etiqueta de presentacion */
+
+.about-tag {
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+/* Titulo principal */
+
+.about-hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin: 1rem 0;
+    color: var(--text);
+}
+
+/* Texto de presentacion */
+
+.about-hero p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
