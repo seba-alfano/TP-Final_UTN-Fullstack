@@ -1,0 +1,139 @@
+/* Contenedor principal del Footer */
+
+.footer {
+    background-color: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 40px 5% 20px;
+    width: 100%;
+    margin-top: auto;
+}
+
+/* Distribucion de las secciones */
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Identidad visual del Footer */
+
+.footer-brand {
+    max-width: 350px;
+}
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.footer-logo > span > span {
+    color: var(--accent);
+}
+
+.footer-logo-icon {
+    font-size: 28px;
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+.footer-brand p {
+    margin: 12px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* Navegacion del Footer */
+
+.footer-nav h2 {
+    font-size: 16px;
+    color: var(--text);
+    margin: 0 0 15px;
+}
+
+.footer-nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-nav a {
+    color: var(--muted);
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-nav a:hover {
+    color: var(--accent-light);
+}
+
+/* Creditos del proyecto */
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 30px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* Enlace al repositorio de GitHub */
+
+.footer-github {
+    display: inline-flex;
+    font-size: 24px;
+    color: var(--muted);
+    transition: color 0.3s ease;
+}
+
+.footer-github:hover {
+    color: var(--accent-light);
+}
+
+/* Diseño responsive */
+
+@media (max-width: 768px) {
+
+    .footer {
+        padding: 30px 5% 20px;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+        text-align: center;
+    }
+
+    .footer-logo {
+        font-size: 22px;
+    }
+
+    .footer-logo-icon {
+        font-size: 26px;
+    }
+
+    .footer-bottom {
+        margin-top: 25px;
+    }
+}

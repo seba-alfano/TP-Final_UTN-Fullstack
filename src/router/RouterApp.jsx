@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom"
 import { useContext } from "react"
 import { Header } from "../components/Header"
+import { Footer } from "../components/Footer"
 import { ScrollToTop } from "../components/ScrollToTop"
 import { Home } from "../views/Home"
 import { AboutUs } from "../views/AboutUs"
@@ -22,6 +23,7 @@ const RouterApp = () => {
                 <Route path="/contacto" element={ <Contact/> }/>
                 <Route path="/ingresa" element={ !user ? <Auth/> : <Navigate to="/" /> }/>
             </Routes>
+            <Footer />
         </BrowserRouter>
     </>
 }
