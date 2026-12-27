@@ -7,6 +7,7 @@ import { Home } from "../views/Home"
 import { AboutUs } from "../views/AboutUs"
 import { Contact } from "../views/Contact"
 import { Auth } from "../views/Auth"
+import { NotFound } from "../views/NotFound"
 import { AuthContext } from "../context/AuthContext"
 
 const RouterApp = () => {
@@ -22,6 +23,7 @@ const RouterApp = () => {
                 <Route path="/sobre-nosotros" element={ <AboutUs/> }/>
                 <Route path="/contacto" element={ <Contact/> }/>
                 <Route path="/ingresa" element={ !user ? <Auth/> : <Navigate to="/" /> }/>
+                <Route path="*" element={ <NotFound/> }/>
             </Routes>
             <Footer />
         </BrowserRouter>
