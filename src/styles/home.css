@@ -1,10 +1,14 @@
+/* =========================================================
+   Barra superior y encabezado
+   ========================================================= */
+
 .hero {
   background: var(--card);
-  padding: 2rem 2rem;
+  padding: 2rem;
   margin-bottom: 1.5rem;
 }
 
-.hero-text{
+.hero-text {
   max-width: 700px;
   margin: 0 auto;
   text-align: center;
@@ -20,7 +24,7 @@
 }
 
 .login-hint {
-  margin: 0 1rem 1.5rem 1rem;
+  margin: 0 1rem 1.5rem;
   text-align: center;
 }
 
@@ -30,13 +34,236 @@
   text-decoration: underline;
 }
 
+/* =========================================================
+   Botones
+   ========================================================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  background: transparent;
+  border: 1px solid rgba(232, 86, 42, 0.45);
+  border-radius: 8px;
+  color: var(--accent-light);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn svg {
+  flex-shrink: 0;
+  font-size: 1.05em;
+}
+
+.btn-sm {
+  padding: 0.45rem 0.7rem;
+  font-size: 0.8rem;
+}
+
+/* Botón naranja principal: "Ingresar banda" y "Editar" */
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #cf471e;
+  border-color: #cf471e;
+  color: #fff;
+}
+
+/* Botón rojo para borrar */
+.btn-danger {
+  background: #9e3545;
+  border-color: #b94456;
+  color: #fff;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #b94456;
+  border-color: #d1586a;
+  color: #fff;
+}
+
+/* Botones con borde neutro: "Buscar en API", "Cancelar", "Sitio oficial" */
+.btn-api,
+.btn-outline {
+  background: var(--card);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.btn-api {
+  white-space: nowrap;
+}
+
+/* =========================================================
+   Campos de texto (buscador de API, filtro y formulario)
+   ========================================================= */
+
+.api-input,
+.filter-input,
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0.6rem 0.85rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.api-input:focus,
+.filter-input:focus,
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.form-field input,
+.form-field textarea {
+  background: var(--bg);
+}
+
+.api-input::placeholder {
+  color: var(--muted);
+}
+
+/* =========================================================
+   Barra de gestión (solo visible con sesión iniciada)
+   ========================================================= */
+
+.admin-bar {
+  max-width: 1100px;
+  width: calc(100% - 2.5rem);
+  margin: 0 auto 1.5rem;
+  display: flex;
+  align-items: flex-end;
+  gap: 1.25rem;
+}
+
+.admin-create {
+  display: grid;
+  gap: 0.3rem;
+  flex-shrink: 0;
+}
+
+.api-search {
+  display: grid;
+  gap: 0.3rem;
+  flex: 1;
+  min-width: 0;
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--border);
+}
+
+.admin-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.api-search-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Avisos de éxito, error o información */
+.action-feedback {
+  max-width: 1100px;
+  width: calc(100% - 2.5rem);
+  margin: -0.5rem auto 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.88rem;
+}
+
+.action-feedback svg {
+  flex-shrink: 0;
+}
+
+.action-feedback-success {
+  border-color: #8ce0ad;
+  color: #8ce0ad;
+}
+
+.action-feedback-error {
+  border-color: #ff9b9b;
+  color: #ff9b9b;
+}
+
+.feedback-close {
+  display: inline-flex;
+  margin-left: auto;
+  padding: 0.15rem;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* En pantallas chicas la barra se apila verticalmente */
+@media (max-width: 700px) {
+  .admin-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.9rem;
+  }
+
+  .api-search {
+    padding: 0.9rem 0 0;
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+}
+
+/* En celular el input y el botón de la API ocupan el mismo ancho */
+@media (max-width: 500px) {
+  .api-search-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* =========================================================
+   Barra de filtro
+   ========================================================= */
+
 .filter-bar {
+  max-width: 1100px;
+  width: calc(100% - 2.5rem);
+  margin: 0 auto 1.5rem;
   display: flex;
   align-items: center;
   gap: 1rem;
-  max-width: 1100px;
-  margin: 0 auto 1.5rem;
-  padding: 0 1.25rem;
 }
 
 .filter-input-wrapper {
@@ -47,14 +274,7 @@
 }
 
 .filter-input {
-  width: 100%;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0.6rem 2.2rem 0.6rem 0.85rem;
-  color: var(--text);
-  font: inherit;
-  font-size: 0.9rem;
+  padding-right: 2.2rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -65,22 +285,17 @@
   text-overflow: ellipsis;
 }
 
-.filter-input:focus {
-  outline: none;
-  border-color: var(--accent);
-}
-
 .filter-clear {
   position: absolute;
-  right: 0.6rem;
   top: 50%;
+  right: 0.6rem;
   transform: translateY(-50%);
+  padding: 0.15rem;
   background: none;
   border: none;
   color: var(--accent-light);
   font-size: 1rem;
   cursor: pointer;
-  padding: 0.15rem;
 }
 
 .filter-count {
@@ -101,22 +316,27 @@
   }
 }
 
+/* =========================================================
+   Grilla y tarjetas de bandas
+   ========================================================= */
+
 .band-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 1.5rem;
   max-width: 1100px;
+  width: calc(100% - 2.5rem);
   margin: 0 auto;
-  padding: 0 1.25rem 3rem;
+  padding-bottom: 3rem;
 }
 
 .band-card {
+  display: flex;
+  flex-direction: column;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
   transition: border-color 0.2s, transform 0.2s;
 }
 
@@ -128,26 +348,22 @@
 .band-image {
   width: 100%;
   height: 220px;
-}
-
-img.band-image {
   object-fit: cover;
   object-position: top;
 }
 
 .band-image-placeholder {
+  display: grid;
+  place-items: center;
   background: #2a1f2d;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   font-size: 3rem;
 }
 
 .band-card-body {
-  padding: 1.25rem;
   display: flex;
   flex-direction: column;
   flex: 1;
+  padding: 1.25rem;
 }
 
 .badge {
@@ -181,7 +397,7 @@ img.band-image {
   hyphens: auto;
 }
 
-/* Andamiaje para las acciones de edición (pendientes de implementar) */
+/* Las acciones se empujan al fondo para alinearlas en todas las tarjetas */
 .card-actions {
   display: flex;
   gap: 0.5rem;
@@ -189,88 +405,51 @@ img.band-image {
   padding-top: 1rem;
 }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  color: var(--accent-light);
-  border: 1px solid rgba(232, 86, 42, 0.45);
-  border-radius: 8px;
-  padding: 0.55rem 1rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
+.card-actions .btn {
+  flex: 1;
 }
 
-/* Empuja el botón "Leer más" al fondo, alineándolo en todas las cards */
 .band-card-body > .btn {
   margin-top: auto;
 }
 
-.btn:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--text);
+.card-actions + .btn {
+  margin-top: 0.5rem;
 }
 
-.btn-danger {
-  background: rgba(232, 86, 42, 0.2);
-  color: var(--accent-light);
-  border: 1px solid rgba(232, 86, 42, 0.4);
-}
+/* =========================================================
+   Modal de detalle de una banda
+   ========================================================= */
 
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(10, 6, 12, 0.82);
+  z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
-  z-index: 1000;
+  background: rgba(10, 6, 12, 0.82);
   overscroll-behavior: contain;
 }
 
 /* Contenedor sin scroll: la "x" se mantiene fija mientras scrollea .modal-card */
 .modal-container {
   position: relative;
-  max-width: 820px;
   width: 100%;
+  max-width: 820px;
 }
 
 .modal-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
   width: 100%;
   max-height: 88vh;
   overflow-y: auto;
   overscroll-behavior: contain;
-
-  /* Scrollbar fino para Firefox */
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
-}
-
-/* Scrollbar fino para Chrome, Edge y Brave */
-.modal-card::-webkit-scrollbar {
-  width: 6px;
-}
-
-.modal-card::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.modal-card::-webkit-scrollbar-thumb {
-  background: var(--border);
-  border-radius: 999px;
-}
-
-.modal-card::-webkit-scrollbar-thumb:hover {
-  background: var(--accent);
 }
 
 .modal-close {
@@ -278,12 +457,15 @@ img.band-image {
   top: 1rem;
   right: 1rem;
   z-index: 2;
-  background: rgba(18, 14, 20, 0.8);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 50%;
+  display: grid;
+  place-items: center;
   width: 36px;
   height: 36px;
+  background: rgba(18, 14, 20, 0.8);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text);
+  font-size: 1rem;
   cursor: pointer;
 }
 
@@ -291,7 +473,6 @@ img.band-image {
   width: 100%;
   height: 320px;
   object-fit: cover;
-  object-position: center;
   display: block;
 }
 
@@ -335,22 +516,16 @@ img.band-image {
 }
 
 .modal-bio {
-  text-align: justify;
-  hyphens: auto;
   font-size: 0.95rem;
   margin: 0;
+  text-align: justify;
+  hyphens: auto;
 }
 
 .modal-links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-}
-
-.btn-outline {
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text);
 }
 
 /* En celular el modal se convierte en una vista a pantalla completa */
@@ -400,5 +575,105 @@ img.band-image {
 @media (max-width: 600px) and (max-height: 650px) {
   .modal-image {
     height: 140px;
+  }
+}
+
+/* =========================================================
+   Modal del formulario (crear y editar banda)
+   ========================================================= */
+
+.form-modal {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem 2rem;
+}
+
+.form-modal h2 {
+  color: var(--gold);
+  font-size: 1.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.form-modal-header p {
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+/* Ocupa las dos columnas de .form-grid */
+.form-field-full {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.form-field textarea {
+  resize: vertical;
+}
+
+/* Fila de la casilla "La banda está separada" */
+.form-checkbox label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.form-checkbox label:hover {
+  border-color: var(--accent);
+}
+
+.form-checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 600px) {
+  .form-modal {
+    padding: 1.25rem 1.25rem 2rem;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .form-actions .btn {
+    width: 100%;
   }
 }
