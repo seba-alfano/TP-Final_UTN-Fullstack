@@ -9,5 +9,5 @@ createRoot(document.getElementById('root')).render(
     <AuthProvider>
       <RouterApp />
     </AuthProvider>
-  </StrictMode>,
+  </StrictMode>
 )
