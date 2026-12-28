@@ -171,6 +171,7 @@ const Contact = () => {
                             type="text"
                             id="name"
                             name="name"
+                            autoComplete="name"
                             placeholder="Tu nombre"
                             value={formData.name}
                             onChange={handleChange}
@@ -183,6 +184,7 @@ const Contact = () => {
                             <input type="email"
                             id="email"
                             name="email"
+                            autoComplete="email"
                             placeholder="Tu correo electrónico"
                             value={formData.email}
                             onChange={handleChange}

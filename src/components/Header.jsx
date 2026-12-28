@@ -40,7 +40,11 @@ const Header = () => {
             {menuAbierto ? "✕" : "☰"}
         </button>
 
-        <nav id="header-nav" className={`header-nav ${menuAbierto ? "abierto" : ""}`}>
+        <nav
+            id="header-nav"
+            className={`header-nav ${menuAbierto ? "abierto" : ""}`}
+            aria-label="Navegación principal"
+        >
             <ul className="nav-links">
                 <li>
                     <NavLink to="/" end onClick={cerrarMenu}>Inicio</NavLink>

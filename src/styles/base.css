@@ -27,6 +27,14 @@ body {
   min-height: 100vh;
 }
 
+/* Estructura general de la aplicacion */
+
+#root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
 h1 {
   color: var(--gold);
   font-size: 28px;
@@ -43,4 +51,11 @@ p {
   color: var(--muted);
   line-height: 1.7;
   margin-bottom: 12px;
+}
+
+/* Indicador de foco para la navegacion mediante teclado */
+
+:focus-visible {
+    outline: 2px solid var(--accent-light);
+    outline-offset: 4px;
 }

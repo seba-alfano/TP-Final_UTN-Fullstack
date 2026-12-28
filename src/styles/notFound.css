@@ -1,0 +1,91 @@
+/* Contenedor principal de la pagina 404 */
+
+.not-found {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 5%;
+}
+
+/* Icono musical */
+
+.not-found-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 90px;
+    height: 90px;
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--accent);
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+/* Codigo de error */
+
+.not-found-code {
+    font-size: clamp(64px, 10vw, 100px);
+    font-weight: bold;
+    line-height: 1;
+    color: var(--accent);
+}
+
+/* Titulo y descripcion */
+
+.not-found h1 {
+    font-size: clamp(26px, 4vw, 36px);
+    color: var(--text);
+    margin: 20px 0 12px;
+}
+
+.not-found p {
+    max-width: 450px;
+    font-size: 16px;
+    color: var(--muted);
+    margin: 0 0 25px;
+}
+
+/* Enlace para regresar al inicio */
+
+.not-found-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: var(--accent);
+    color: var(--bg);
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.not-found-link:hover {
+    background-color: var(--accent-light);
+}
+
+/* Diseño responsive */
+
+@media (max-width: 768px) {
+
+    .not-found {
+        padding: 40px 5%;
+    }
+
+    .not-found-icon {
+        width: 75px;
+        height: 75px;
+        font-size: 40px;
+    }
+
+    .not-found p {
+        font-size: 15px;
+    }
+}
