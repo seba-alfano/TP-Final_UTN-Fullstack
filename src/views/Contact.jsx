@@ -163,7 +163,11 @@ const Contact = () => {
                 <div className="contact-card">
                     <h2>Envianos un mensaje</h2>
 
-                    <form className="contact-form" onSubmit={handleSubmit}>
+                    <form
+                        className="contact-form"
+                        onSubmit={handleSubmit}
+                        aria-busy={loading}
+                    >
 
                         <div className="contact-field">
                             <label htmlFor="name">Nombre:</label>
@@ -222,7 +226,7 @@ const Contact = () => {
                         )}
 
                         {success && (
-                            <p className="contact-success" role="status">
+                            <p className="contact-success">
                                 {success}
                             </p>
                         )}
@@ -232,6 +236,10 @@ const Contact = () => {
                             {loading ? "Enviando mensaje..." : "Enviar mensaje"}
                         </button>
                     </form>
+
+                    <p className="sr-only" role="status">
+                        {loading ? "Enviando mensaje..." : success}
+                    </p>
                 </div>
             </section>
         </main>
