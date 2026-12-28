@@ -174,7 +174,7 @@
 
 .contact-submit {
     background: var(--accent);
-    color: #fff;
+    color: var(--bg);
     border: 1px solid var(--accent);
     border-radius: 9px;
     padding: 0.85rem 1.5rem;
@@ -227,7 +227,7 @@
     cursor: not-allowed;
     background: var(--accent);
     border-color: var(--accent);
-    color: #fff;
+    color: var(--bg);
 }
 
 /* Estado de los campos durante el envio */
