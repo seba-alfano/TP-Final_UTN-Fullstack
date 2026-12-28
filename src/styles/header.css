@@ -73,12 +73,39 @@
     display: flex;
     align-items: center;
     gap: 12px;
+    padding-left: 20px;
+    border-left: 1px solid var(--border);
 }
 
+/* El bloque de sesion no es un enlace: va en un recuadro propio sin hover */
+
 .header .nav-links .user-email {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 12px 3px 3px;
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
     color: var(--muted);
     font-size: 14px;
     white-space: nowrap;
+    cursor: default;
+}
+
+/* Avatar circular con el icono de usuario al lado del mail */
+
+.header .nav-links .user-avatar {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    background-color: rgba(232, 86, 42, 0.18);
+    border: 1px solid rgba(232, 86, 42, 0.45);
+    border-radius: 50%;
+    color: var(--accent-light);
+    font-size: 16px;
+    flex-shrink: 0;
 }
 
 .header .nav-links button.btn-ingresar {
@@ -87,6 +114,8 @@
     white-space: nowrap;
     cursor: pointer;
 }
+
+/* En pantallas chicas se ocultan el avatar y el mail, y queda el boton de cerrar sesion */
 
 @media (max-width: 1024px) {
     .header .nav-links .user-email {
@@ -180,6 +209,9 @@
     .header .nav-links .user-menu {
         flex-direction: column;
         gap: 12px;
+        padding: 20px 0 0;
+        border-left: none;
+        border-top: 1px solid var(--border);
     }
 
     .header .logo-icon {

@@ -1,6 +1,6 @@
 import { useContext, useState } from "react"
 import { Link, NavLink } from "react-router-dom"
-import { LuAudioLines } from "react-icons/lu"
+import { LuAudioLines, LuUser } from "react-icons/lu"
 import { AuthContext } from "../context/AuthContext"
 import "../styles/header.css"
 
@@ -64,7 +64,12 @@ const Header = () => {
                     </li>
                 ) : (
                     <li className="user-menu">
-                        <span className="user-email">{user}</span>
+                        <span className="user-email" title={user}>
+                            <span className="user-avatar">
+                                <LuUser aria-hidden="true"/>
+                            </span>
+                            {user}
+                        </span>
                         <button type="button" className="btn-ingresar"
                         onClick={cerrarSesion}>
                         Cerrar sesión
