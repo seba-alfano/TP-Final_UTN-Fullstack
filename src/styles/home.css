@@ -59,7 +59,7 @@
 .btn:hover:not(:disabled) {
   background: var(--accent);
   border-color: var(--accent);
-  color: var(--text);
+  color: var(--bg);
 }
 
 .btn:disabled {
@@ -81,13 +81,13 @@
 .btn-primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--bg);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #cf471e;
-  border-color: #cf471e;
-  color: #fff;
+  background: var(--accent-light);
+  border-color: var(--accent-light);
+  color: var(--bg);
 }
 
 /* Botón rojo para borrar */
@@ -250,6 +250,98 @@
   .api-search-row {
     flex-direction: column;
     align-items: stretch;
+  }
+}
+
+/* =========================================================
+  Estados de carga y error del catálogo
+  ========================================================= */
+
+.catalog-status {
+  max-width: 1100px;
+  width: calc(100% - 2.5rem);
+  min-height: 260px;
+  margin: 0 auto 3rem;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.catalog-status > svg {
+  font-size: 2.5rem;
+  color: var(--accent-light);
+}
+
+.catalog-status h2 {
+  color: var(--text);
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.catalog-status p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.catalog-status .btn {
+  margin-top: 0.5rem;
+}
+
+.catalog-error > svg {
+  color: #ff9b9b;
+}
+
+/* Animación del indicador de carga */
+
+.catalog-spinner {
+  animation: catalog-spin 1s linear infinite;
+}
+
+@keyframes catalog-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Respeta la preferencia de movimiento reducido del usuario */
+
+@media (prefers-reduced-motion: reduce) {
+  .catalog-spinner {
+    animation: none;
+  }
+}
+
+/* Adaptación de los estados del catálogo a pantallas pequeñas */
+
+@media (max-width: 600px) {
+  .catalog-status {
+    min-height: 220px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .catalog-status > svg {
+    font-size: 2rem;
+  }
+
+  .catalog-status h2 {
+    font-size: 1.1rem;
+  }
+
+  .catalog-status p {
+    font-size: 0.85rem;
   }
 }
 

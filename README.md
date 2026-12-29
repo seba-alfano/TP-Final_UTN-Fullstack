@@ -3,7 +3,12 @@
 En Sintonía es una aplicación web musical orientada al
 descubrimiento de artistas y bandas, que permite explorar
 información sobre sus trayectorias, géneros musicales y
-países de origen.
+países de origen, además de crear y gestionar una colección
+musical personalizada.
+
+La aplicación integra información obtenida desde TheAudioDB
+y permite incorporar, consultar, editar y eliminar artistas,
+manteniendo los cambios mediante almacenamiento local.
 
 El proyecto fue desarrollado como trabajo práctico final
 de la Diplomatura en Fullstack de la Universidad
@@ -12,8 +17,20 @@ Tecnológica Nacional (UTN).
 ## Funcionalidades
 
 - Exploración de artistas y bandas mediante TheAudioDB.
-- Búsqueda y filtrado de artistas.
+- Carga inicial automática del catálogo musical.
 - Visualización de información detallada de cada artista.
+- Gestión de una colección musical mediante operaciones CRUD:
+  - Creación manual de artistas y bandas.
+  - Incorporación de artistas desde TheAudioDB.
+  - Consulta de información detallada.
+  - Edición de artistas y bandas.
+  - Eliminación de artistas de la colección.
+- Filtrado por nombre, género, año de formación, país y ciudad.
+- Búsqueda local sin distinción de acentos ni mayúsculas.
+- Persistencia de la colección musical mediante localStorage.
+- Prevención de duplicados al incorporar artistas desde la API.
+- Gestión de estados de carga, errores y reintentos.
+- Mensajes informativos para colecciones vacías y búsquedas sin resultados.
 - Inicio y cierre de sesión con una cuenta de demostración.
 - Persistencia de sesión mediante localStorage.
 - Formulario de contacto con envío real de correos electrónicos.
@@ -44,6 +61,19 @@ géneros, países de origen e imágenes.
 
 La aplicación realiza solicitudes HTTP mediante Fetch API
 y procesa las respuestas en formato JSON.
+
+La integración permite:
+
+- Obtener las bandas del catálogo inicial.
+- Buscar e incorporar nuevos artistas a la colección.
+- Gestionar errores de conexión y reintentar la carga inicial.
+
+Los datos proporcionados por la API pueden presentar
+campos incompletos o diferencias en su formato original.
+
+Las operaciones de creación, edición y eliminación
+se realizan localmente y no modifican la información
+almacenada en TheAudioDB.
 
 Documentación oficial: https://www.theaudiodb.com/api_guide.php
 
@@ -178,6 +208,33 @@ base de datos de usuarios.
 
 Las credenciales son públicas y están destinadas
 únicamente a la demostración del proyecto.
+
+## Gestión y persistencia de datos
+
+La aplicación utiliza el estado de React para gestionar
+la colección musical y localStorage para conservar
+los cambios al recargar la página.
+
+En el primer acceso, el catálogo se inicializa con
+información obtenida desde TheAudioDB. Una vez guardada
+la colección, la aplicación recupera los datos almacenados
+localmente.
+
+Los usuarios pueden consultar y filtrar el catálogo
+sin iniciar sesión. Para crear, incorporar, editar
+o eliminar artistas, deben acceder mediante la cuenta
+de demostración.
+
+### Consideraciones y limitaciones
+
+- La colección se almacena localmente en el navegador.
+- Los cambios no se sincronizan entre dispositivos.
+- El CRUD no modifica los datos originales de TheAudioDB.
+- Si se eliminan los datos de almacenamiento local,
+  se pierde la colección personalizada.
+- La aplicación no utiliza una base de datos propia.
+- La autenticación simulada tiene fines académicos
+  y no constituye un sistema de seguridad para producción.
 
 ## Desarrolladores
 
