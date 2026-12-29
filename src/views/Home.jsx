@@ -26,6 +26,13 @@ const sameBand = (a, b) => {
   return String(a.strArtist).trim().toLowerCase() === String(b.strArtist).trim().toLowerCase()
 }
 
+const normalizeText = (value) => {
+  return String(value ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+}
+
 const loadBands = () => {
   try {
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEY))
@@ -50,11 +57,18 @@ const Home = () => {
   )
   const [initialError, setInitialError] = useState('')
 
-  const term = search.trim().toLowerCase()
+  const term = normalizeText(search.trim())
+
   const filteredBands = bands.filter((band) =>
-    `${band.strArtist} ${band.strGenre} ${band.intFormedYear} ${band.strCountry} ${band.strLocation}`
-      .toLowerCase()
-      .includes(term)
+    normalizeText(
+      [
+        band.strArtist,
+        band.strGenre,
+        band.intFormedYear,
+        band.strCountry,
+        band.strLocation
+      ].join(' ')
+    ).includes(term)
   )
 
   useEffect(() => {
