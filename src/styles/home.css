@@ -6,12 +6,12 @@
   background: var(--card);
   padding: 2rem;
   margin-bottom: 1.5rem;
+  text-align: center;
 }
 
 .hero-text {
   max-width: 700px;
   margin: 0 auto;
-  text-align: center;
 }
 
 .hero h1 {
@@ -87,7 +87,6 @@
 .btn-primary:hover:not(:disabled) {
   background: var(--accent-light);
   border-color: var(--accent-light);
-  color: var(--bg);
 }
 
 /* Botón rojo para borrar */
@@ -286,7 +285,6 @@
 }
 
 .catalog-status p {
-  color: var(--muted);
   font-size: 0.95rem;
   margin: 0;
 }
@@ -712,7 +710,6 @@
 .form-field label {
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--text);
 }
 
 .form-field textarea {

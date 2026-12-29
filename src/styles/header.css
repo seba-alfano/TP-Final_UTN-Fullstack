@@ -5,15 +5,14 @@
     justify-content: space-between;
     align-items: center;
     padding: 20px 5%;
-    background-color: var(--bg);
-    box-sizing: border-box;
-    width: 100%;
-    font-family: inherit;
 }
 
 /* Logo */
 
 .header .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     font-size: 28px;
     font-weight: bold;
     color: var(--text);
@@ -149,12 +148,6 @@
 }
 
 /* Icono del logo */
-
-.header .logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
 
 .header .logo-icon {
     font-size: 32px;

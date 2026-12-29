@@ -1,10 +1,8 @@
 /* Contenedor principal del Footer */
 
 .footer {
-    background-color: var(--bg);
     border-top: 1px solid var(--border);
     padding: 40px 5% 20px;
-    width: 100%;
     margin-top: auto;
 }
 
@@ -48,7 +46,6 @@
 .footer-brand p {
     margin: 12px 0 0;
     font-size: 14px;
-    color: var(--muted);
 }
 
 /* Navegacion del Footer */
@@ -94,7 +91,6 @@
 .footer-bottom p {
     margin: 0;
     font-size: 13px;
-    color: var(--muted);
 }
 
 /* Enlace al repositorio de GitHub */

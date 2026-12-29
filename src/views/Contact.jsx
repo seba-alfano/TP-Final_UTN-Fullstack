@@ -96,9 +96,9 @@ const Contact = () => {
     }
 
     return (
-        <main className="contact-page">
+        <main>
 
-            <section className="contact-hero">
+            <section className="page-hero">
                 <span>CONECTEMOS</span>
                 <h1>Estamos en la misma sintonía</h1>
                 <p>
@@ -175,6 +175,7 @@ const Contact = () => {
                             type="text"
                             id="name"
                             name="name"
+                            className="form-input"
                             autoComplete="name"
                             placeholder="Tu nombre"
                             value={formData.name}
@@ -188,6 +189,7 @@ const Contact = () => {
                             <input type="email"
                             id="email"
                             name="email"
+                            className="form-input"
                             autoComplete="email"
                             placeholder="Tu correo electrónico"
                             value={formData.email}
@@ -201,6 +203,7 @@ const Contact = () => {
                             <input type="text"
                             id="subject"
                             name="subject"
+                            className="form-input"
                             placeholder="Motivo de tu consulta"
                             value={formData.subject}
                             onChange={handleChange}
@@ -211,6 +214,7 @@ const Contact = () => {
                         <div className="contact-field">
                             <label htmlFor="message">Mensaje:</label>
                             <textarea name="message" id="message"
+                            className="form-input"
                             placeholder="Escribí tu mensaje"
                             rows={5}
                             value={formData.message}
@@ -220,7 +224,7 @@ const Contact = () => {
                         </div>
 
                         {error && (
-                            <p className="contact-error" role="alert">
+                            <p className="form-error" role="alert">
                                 {error}
                             </p>
                         )}
@@ -231,7 +235,7 @@ const Contact = () => {
                             </p>
                         )}
 
-                        <button type="submit" className="contact-submit"
+                        <button type="submit" className="form-submit"
                         disabled={loading}>
                             {loading ? "Enviando mensaje..." : "Enviar mensaje"}
                         </button>

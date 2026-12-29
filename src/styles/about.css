@@ -12,43 +12,6 @@
     padding: 0 1.5rem;
 }
 
-/* Seccion de presentacion */
-
-.about-hero {
-    background: var(--card);
-    padding: 3rem 1.25rem;
-    margin-bottom: 3rem;
-    text-align: center;
-}
-
-/* Etiqueta de presentacion */
-
-.about-tag {
-    color: var(--accent-light);
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-}
-
-/* Titulo principal */
-
-.about-hero h1 {
-    color: var(--gold);
-    font-size: clamp(2rem, 5vw, 3.2rem);
-    font-weight: 800;
-    margin: 1rem 0;
-}
-
-/* Texto de presentacion */
-
-.about-hero p {
-    max-width: 700px;
-    margin: 0 auto;
-    color: var(--muted);
-    font-size: 1.1rem;
-    line-height: 1.6;
-}
-
 /* Tarjeta de nuestra esencia */
 
 .about-essence {
@@ -85,7 +48,7 @@
 }
 
 .about-essence-content p {
-    color: var(--muted);
+
     line-height: 1.7;
     margin: 0;
 }
@@ -143,7 +106,7 @@
 /* Descripciones de funcionalidades */
 
 .about-feature-card p {
-    color: var(--muted);
+
     line-height: 1.6;
     margin: 0;
 }
@@ -164,7 +127,7 @@
 /* Descripcion del equipo */
 
 .about-team-description {
-    color: var(--muted);
+
     line-height: 1.7;
     margin: 0 0 2rem;
 }
@@ -214,7 +177,7 @@
 /* Roles de los desarrolladores */
 
 .about-developer-card p {
-    color: var(--muted);
+
     font-size: 0.95rem;
     margin: 0;
 }
@@ -239,15 +202,10 @@
     border-color: var(--accent);
 }
 
-.about-github-link:focus-visible {
-    outline: 2px solid var(--accent-light);
-    outline-offset: 3px;
-}
-
 /* Referencia academica */
 
 .about-team-caption {
-    color: var(--muted);
+
     font-size: 0.9rem;
     margin: 1.5rem 0 0;
 }
@@ -285,7 +243,7 @@
 /* Descripcion de llamada a la accion */
 
 .about-cta p {
-    color: var(--muted);
+
     max-width: 550px;
     line-height: 1.7;
     margin: 0;
@@ -327,11 +285,6 @@
 
     .about-content {
         padding: 0 1rem;
-    }
-
-    .about-hero {
-        padding: 2rem 1rem;
-        margin-bottom: 2rem;
     }
 
     .about-essence {

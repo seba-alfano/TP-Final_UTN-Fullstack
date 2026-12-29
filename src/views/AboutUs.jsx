@@ -43,8 +43,8 @@ const developers = [
 const AboutUs = () => {
     return (
         <main className="about-page">
-            <section className="about-hero">
-                <span className="about-tag">SOBRE NOSOTROS</span>
+            <section className="page-hero">
+                <span>SOBRE NOSOTROS</span>
 
                 <h1>La música nos conecta.</h1>
 

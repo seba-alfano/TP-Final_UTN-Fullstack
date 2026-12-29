@@ -77,7 +77,7 @@ const BandFormModal = ({ band, onSave, onClose }) => {
             </p>
           </div>
 
-          <form className="band-form" onSubmit={handleSubmit}>
+          <form onSubmit={handleSubmit}>
             <div className="form-grid">
               <div className="form-field form-field-full">
                 <label htmlFor="band-artist">Nombre *</label>

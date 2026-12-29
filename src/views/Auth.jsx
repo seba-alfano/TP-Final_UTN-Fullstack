@@ -19,9 +19,9 @@ const Auth = () => {
   }
 
   return (
-    <main className="auth-page">
+    <main>
 
-      <section className="auth-hero">
+      <section className="page-hero">
         <span>ACCESO</span>
         <h1>Ingresar</h1>
         <p>Iniciá sesión para gestionar tu catálogo de bandas y artistas.</p>
@@ -37,6 +37,7 @@ const Auth = () => {
                 type="email"
                 id="email"
                 name="email"
+                className="form-input"
                 placeholder="ejemplo@correo.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -51,6 +52,7 @@ const Auth = () => {
                 type="password"
                 id="password"
                 name="password"
+                className="form-input"
                 placeholder="Mínimo 6 caracteres"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -60,12 +62,12 @@ const Auth = () => {
             </div>
 
             {error && (
-              <p className="auth-error" role="alert">
+              <p className="form-error" role="alert">
                 {error}
               </p>
             )}
 
-            <button type="submit" className="auth-submit">
+            <button type="submit" className="auth-submit form-submit">
               Ingresar
             </button>
           </form>
