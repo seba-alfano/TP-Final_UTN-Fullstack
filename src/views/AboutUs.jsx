@@ -54,90 +54,92 @@ const AboutUs = () => {
                 </p>
             </section>
 
-            <section className="about-essence">
-                <div className="about-essence-icon">
-                    <LuHeadphones aria-hidden="true"/>
-                </div>
+            <div className="about-content">
+                <section className="about-essence">
+                    <div className="about-essence-icon">
+                        <LuHeadphones aria-hidden="true"/>
+                    </div>
 
-                <div className="about-essence-content">
-                    <h2>Nuestra esencia</h2>
+                    <div className="about-essence-content">
+                        <h2>Nuestra esencia</h2>
+
+                        <p>
+                            En Sintonía nace como un proyecto que combina nuestra
+                            pasión por la música y el desarrollo web. Buscamos
+                            crear un espacio donde descubrir artistas y explorar
+                            diferentes géneros sea una experiencia sencilla e intuitiva.
+                        </p>
+                    </div>
+                </section>
+
+                <section className="about-features">
+                    <h2>¿Qué podés hacer?</h2>
+
+                    <div className="about-features-grid">
+                        {features.map((feature) => (
+                            <article className="about-feature-card" key={feature.id}>
+                                <feature.icon aria-hidden="true"/>
+
+                                <h3>{feature.title}</h3>
+                                <p>{feature.description}</p>
+                            </article>
+                        ))}
+                    </div>
+                </section>
+
+                <section className="about-team">
+                    <h2>Detrás del proyecto</h2>
+                    <p className="about-team-description">
+                        Dos desarrolladores, una misma pasión por la música y la tecnología.
+                    </p>
+
+                    <div className="about-team-grid">
+                        {developers.map((developer) => (
+                            <article className="about-developer-card" key={developer.id}>
+
+                                <img 
+                                src={developer.avatar}
+                                alt={`Foto de ${developer.name}`}
+                                className="about-developer-avatar" />
+
+                                <h3>{developer.name}</h3>
+
+                                <p>{developer.role}</p>
+
+                                <a 
+                                href={developer.github}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="about-github-link">
+                                    <LuGithub aria-hidden="true"/>
+                                    GitHub
+                                </a>
+
+                            </article>
+                        ))}
+
+                    </div>
+                    <p className="about-team-caption">
+                        Diplomatura en Fullstack · UTN
+                    </p>
+                </section>
+
+                <section className="about-cta">
+                    <LuHeadphones className="about-cta-icon" aria-hidden="true"/>
+
+                    <h2>¿Listo para descubrir nueva música?</h2>
 
                     <p>
-                        En Sintonía nace como un proyecto que combina nuestra
-                        pasión por la música y el desarrollo web. Buscamos
-                        crear un espacio donde descubrir artistas y explorar
-                        diferentes géneros sea una experiencia sencilla e intuitiva.
+                        Encontrá nuevos artistas, explorá diferentes géneros
+                        y ampliá tu universo musical.
                     </p>
-                </div>
-            </section>
 
-            <section className="about-features">
-                <h2>¿Qué podés hacer?</h2>
-
-                <div className="about-features-grid">
-                    {features.map((feature) => (
-                        <article className="about-feature-card" key={feature.id}>
-                            <feature.icon aria-hidden="true"/>
-
-                            <h3>{feature.title}</h3>
-                            <p>{feature.description}</p>
-                        </article>
-                    ))}
-                </div>
-            </section>
-
-            <section className="about-team">
-                <h2>Detrás del proyecto</h2>
-                <p className="about-team-description">
-                    Dos desarrolladores, una misma pasión por la música y la tecnología.
-                </p>
-
-                <div className="about-team-grid">
-                    {developers.map((developer) => (
-                        <article className="about-developer-card" key={developer.id}>
-
-                            <img 
-                            src={developer.avatar}
-                            alt={`Foto de ${developer.name}`}
-                            className="about-developer-avatar" />
-
-                            <h3>{developer.name}</h3>
-
-                            <p>{developer.role}</p>
-
-                            <a 
-                            href={developer.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="about-github-link">
-                                <LuGithub aria-hidden="true"/>
-                                GitHub
-                            </a>
-
-                        </article>
-                    ))}
-
-                </div>
-                <p className="about-team-caption">
-                    Diplomatura en Fullstack · UTN
-                </p>
-            </section>
-
-            <section className="about-cta">
-                <LuHeadphones className="about-cta-icon" aria-hidden="true"/>
-
-                <h2>¿Listo para descubrir nueva música?</h2>
-
-                <p>
-                    Encontrá nuevos artistas, explorá diferentes géneros
-                    y ampliá tu universo musical.
-                </p>
-
-                <Link to="/" className="about-cta-link">
-                    Explorar artistas
-                    <LuArrowRight aria-hidden="true"/>
-                </Link>
-            </section>
+                    <Link to="/" className="about-cta-link">
+                        Explorar artistas
+                        <LuArrowRight aria-hidden="true"/>
+                    </Link>
+                </section>
+            </div>
         </main>
     )
 }
