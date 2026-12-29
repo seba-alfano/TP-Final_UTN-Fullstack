@@ -1,6 +1,6 @@
 import { useCallback, useContext, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { LuCheck, LuPlus, LuSearch, LuX, LuLoaderCircle, LuCircleAlert, LuRefreshCw } from 'react-icons/lu'
+import { LuCheck, LuPlus, LuSearch, LuX, LuLoaderCircle, LuCircleAlert, LuRefreshCw, LuSearchX, LuMusic } from 'react-icons/lu'
 import { BandCard } from '../components/BandCard'
 import { BandFormModal } from '../components/BandFormModal'
 import { BandModal } from '../components/BandModal'
@@ -298,18 +298,48 @@ const Home = () => {
             <span className="filter-count">{filteredBands.length} banda(s)</span>
           </section>
 
-          <section className="band-grid">
-            {filteredBands.map((band) => (
-              <BandCard
-                key={band.idArtist}
-                band={band}
-                onReadMore={setSelectedBand}
-                canEdit={Boolean(user)}
-                onEdit={openEdit}
-                onDelete={handleDelete}
-              />
-            ))}
-          </section>
+          {bands.length === 0 && (
+            <div className="catalog-status">
+              <LuMusic aria-hidden="true" />
+              <h2>Tu colección está vacía</h2>
+              <p>
+                {user
+                  ? 'Agregá tus bandas favoritas y empezá a construir tu colección musical.'
+                  : 'Ingresá para agregar bandas y construir tu colección musical.'}
+              </p>
+            </div>
+          )}
+
+          {bands.length > 0 && filteredBands.length === 0 && (
+            <div className="catalog-status">
+              <LuSearchX aria-hidden="true" />
+              <h2>No encontramos coincidencias</h2>
+              <p>Probá con otro nombre, género, año, país o ciudad.</p>
+              <button
+                type="button"
+                className="btn"
+                onClick={() => setSearch('')}
+              >
+                <LuX aria-hidden="true" />
+                Limpiar filtro
+              </button>
+            </div>
+          )}
+
+          {filteredBands.length > 0 && (
+            <section className="band-grid">
+              {filteredBands.map((band) => (
+                <BandCard
+                  key={band.idArtist}
+                  band={band}
+                  onReadMore={setSelectedBand}
+                  canEdit={Boolean(user)}
+                  onEdit={openEdit}
+                  onDelete={handleDelete}
+                />
+              ))}
+            </section>
+          )}
         </>
       )}
 
