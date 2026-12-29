@@ -1,6 +1,6 @@
-import { useCallback, useContext, useEffect, useRef, useState } from 'react'
+import { useCallback, useContext, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { LuCheck, LuPlus, LuSearch, LuX } from 'react-icons/lu'
+import { LuCheck, LuPlus, LuSearch, LuX, LuLoaderCircle, LuCircleAlert, LuRefreshCw } from 'react-icons/lu'
 import { BandCard } from '../components/BandCard'
 import { BandFormModal } from '../components/BandFormModal'
 import { BandModal } from '../components/BandModal'
@@ -14,8 +14,8 @@ const INITIAL_BANDS = [
   'Soda Stereo', 'Coldplay', 'Arctic Monkeys', 'Daft Punk', 'Paramore'
 ]
 
-const fetchBand = async (nombre) => {
-  const res = await fetch(`${API_URL}${encodeURIComponent(nombre)}`)
+const fetchBand = async (nombre, signal) => {
+  const res = await fetch(`${API_URL}${encodeURIComponent(nombre)}`, { signal })
   if (!res.ok) throw new Error('Error al consultar TheAudioDB')
   const data = await res.json()
   return data.artists ? data.artists[0] : null
@@ -45,7 +45,10 @@ const Home = () => {
   const [apiQuery, setApiQuery] = useState('')
   const [apiLoading, setApiLoading] = useState(false)
   const [feedback, setFeedback] = useState(null)
-  const inicializando = useRef(false)
+  const [initialLoading, setInitialLoading] = useState(
+    () => localStorage.getItem(STORAGE_KEY) === null
+  )
+  const [initialError, setInitialError] = useState('')
 
   const term = search.trim().toLowerCase()
   const filteredBands = bands.filter((band) =>
@@ -55,23 +58,49 @@ const Home = () => {
   )
 
   useEffect(() => {
-    // Si ya se guardó una lista (incluso vacía), respetamos los cambios locales.
-    if (inicializando.current || localStorage.getItem(STORAGE_KEY) !== null) return
-    inicializando.current = true
+    if (!initialLoading) return
 
-    const traerBandasIniciales = async () => {
-      try {
-        const resultados = await Promise.all(INITIAL_BANDS.map(fetchBand))
+    const controller = new AbortController()
+
+    Promise.all(
+      INITIAL_BANDS.map((nombre) => fetchBand(nombre, controller.signal))
+    )
+      .then((resultados) => {
+        if (controller.signal.aborted) return
+
+        // Respetamos el catálogo si ya fue guardado.
+        if (localStorage.getItem(STORAGE_KEY) !== null) {
+          setBands(loadBands())
+          return
+        }
+
         const bandasValidas = resultados.filter(Boolean)
-        setBands(bandasValidas)
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(bandasValidas))
-      } catch {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify([]))
-      }
-    }
 
-    traerBandasIniciales()
-  }, [])
+        if (bandasValidas.length === 0) {
+          throw new Error('No se encontraron bandas iniciales')
+        }
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(bandasValidas))
+        setBands(bandasValidas)
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setInitialError('No se pudo cargar el catálogo. Intentá nuevamente.')
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setInitialLoading(false)
+        }
+      })
+
+    return () => controller.abort()
+  }, [initialLoading])
+
+  const handleRetry = () => {
+    setInitialError('')
+    setInitialLoading(true)
+  }
 
   useEffect(() => {
     if (!feedback) return
@@ -128,6 +157,9 @@ const Home = () => {
 
   const handleApiSearch = async (e) => {
     e.preventDefault()
+
+    if (initialLoading || initialError || apiLoading) return
+
     const nombre = apiQuery.trim()
     if (!nombre) return
 
@@ -171,7 +203,12 @@ const Home = () => {
         <section className="admin-bar" aria-label="Gestión de bandas">
           <div className="admin-create">
             <span className="admin-label">Agregar banda manual</span>
-            <button type="button" className="btn btn-primary" onClick={openCreate}>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={openCreate}
+              disabled={initialLoading || Boolean(initialError)}
+            >
               <LuPlus aria-hidden="true" />
               Ingresar banda
             </button>
@@ -188,7 +225,11 @@ const Home = () => {
                 value={apiQuery}
                 onChange={(e) => setApiQuery(e.target.value)}
               />
-              <button type="submit" className="btn btn-api" disabled={apiLoading}>
+              <button
+                type="submit"
+                className="btn btn-api"
+                disabled={apiLoading || initialLoading || Boolean(initialError)}
+              >
                 <LuSearch aria-hidden="true" />
                 {apiLoading ? 'Buscando...' : 'Buscar en API'}
               </button>
@@ -212,34 +253,65 @@ const Home = () => {
         </p>
       )}
 
-      <section className="filter-bar">
-        <div className="filter-input-wrapper">
-          <input
-            type="text"
-            className="filter-input"
-            placeholder="Filtrar por nombre, género, fecha, país o ciudad..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
+      {initialLoading && (
+        <div className="catalog-status" role="status">
+          <LuLoaderCircle
+            className="catalog-spinner"
+            aria-hidden="true"
           />
-          {search && (
-            <button type="button" className="filter-clear" onClick={() => setSearch('')} aria-label="Limpiar filtro">✕</button>
-          )}
+          <h2>Cargando catálogo...</h2>
+          <p>Estamos consultando TheAudioDB.</p>
         </div>
-        <span className="filter-count">{filteredBands.length} banda(s)</span>
-      </section>
+      )}
 
-      <section className="band-grid">
-        {filteredBands.map((band) => (
-          <BandCard
-            key={band.idArtist}
-            band={band}
-            onReadMore={setSelectedBand}
-            canEdit={Boolean(user)}
-            onEdit={openEdit}
-            onDelete={handleDelete}
-          />
-        ))}
-      </section>
+      {initialError && (
+        <div className="catalog-status catalog-error">
+          <LuCircleAlert aria-hidden="true" />
+          <h2>No pudimos cargar el catálogo</h2>
+          <p role="alert">{initialError}</p>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={handleRetry}
+          >
+            <LuRefreshCw aria-hidden="true" />
+            Reintentar
+          </button>
+        </div>
+      )}
+
+      {!initialLoading && !initialError && (
+        <>
+          <section className="filter-bar">
+            <div className="filter-input-wrapper">
+              <input
+                type="text"
+                className="filter-input"
+                placeholder="Filtrar por nombre, género, fecha, país o ciudad..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+              {search && (
+                <button type="button" className="filter-clear" onClick={() => setSearch('')} aria-label="Limpiar filtro">✕</button>
+              )}
+            </div>
+            <span className="filter-count">{filteredBands.length} banda(s)</span>
+          </section>
+
+          <section className="band-grid">
+            {filteredBands.map((band) => (
+              <BandCard
+                key={band.idArtist}
+                band={band}
+                onReadMore={setSelectedBand}
+                canEdit={Boolean(user)}
+                onEdit={openEdit}
+                onDelete={handleDelete}
+              />
+            ))}
+          </section>
+        </>
+      )}
 
       {selectedBand && (
         <BandModal
